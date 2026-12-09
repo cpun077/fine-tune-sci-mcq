@@ -1,4 +1,5 @@
 import pandas as pd
+import data_utils
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -10,7 +11,7 @@ for split in ['train']: # only train
     rows = []
     for i, row in enumerate(otqa[split]):
         choices, category = row['choices'], row['category']
-        if len(choices) == 4 and len(set(choices)) == 4 and category != 'science-technology':
+        if data_utils.valid_choices(choices + ['none of the above'], 5) and category != 'science-technology':
             if row['answer'] not in choices:
                 continue
 
@@ -23,17 +24,14 @@ for split in ['train']: # only train
                 **dict(zip(letters, choices)),
                 'E': 'none of the above',
                 'answer':letters[answer_idx],
-                'concept':category # might be useful
+                'concept':category, # might be useful
+                'source_id':f'otqa_{split}_{i:05d}' # no default id in dataset
             })
 
     df = pd.DataFrame(rows)
     df['source'] = 'opentriviaqa'
     df['subset'] = 'general'
-    df['source_id'] = df['id'] # no default id in dataset
-
     df.to_csv(f'data/raw/opentriviaqa_{split}.csv', index=False)
+    # some answer choices are "None"; Pandas interprets as NaN by default
 
-    # determine if choices need shuffling
-    # print(df.shape)
-    # print(df['concept'].value_counts())
-    # print(df['answer'].value_counts(normalize=True))
+    print(f'{split}: retained {len(rows)}/{len(otqa[split])}')

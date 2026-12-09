@@ -1,6 +1,7 @@
 import os
 import random
 import pandas as pd
+import data_utils
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -18,24 +19,26 @@ for split in ['train', 'validation', 'test']:
             row['correct_answer'],
             row['distractor1'],
             row['distractor2'],
-            row['distractor3']
+            row['distractor3'],
         ]
-        rng.shuffle(choices)
-        answer_idx = choices.index(row['correct_answer'])
-        letters = 'ABCD'
+        if data_utils.valid_choices(choices + ['none of the above'], 5):
+            rng.shuffle(choices)
+            answer_idx = choices.index(row['correct_answer'])
+            letters = 'ABCD'
 
-        rows.append({
-            'id':f'sciq_{split}_{i:05d}',
-            'question':row['question'],
-            **dict(zip(letters, choices)),
-            'E':'none of the above',
-            'answer':letters[answer_idx],
-            'support':row['support'] # might be useful
-        })
+            rows.append({
+                'id':f'sciq_{split}_{i:05d}',
+                'question':row['question'],
+                **dict(zip(letters, choices)),
+                'E':'none of the above',
+                'answer':letters[answer_idx],
+                'support':row['support'], # might be useful
+                'source_id':f'sciq_{split}_{i:05d}' # no default id in dataset
+            })
 
     df = pd.DataFrame(rows)
     df['source'] = 'sciq'
     df['subset'] = 'science'
-    df['source_id'] = df['id'] # no default id in dataset
-
     df.to_csv(f'data/raw/sciq_{split}.csv', index=False)
+
+    print(f'{split}: retained {len(rows)}/{len(sciq[split])}')
