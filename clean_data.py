@@ -1,17 +1,15 @@
 import pandas as pd
 import os
-
-def norm_text(text):
-    return ' '.join(text.casefold().split())
+import data_utils
 
 def mcq_row(row):
     return (
-        norm_text(row['question']),
-        tuple(sorted(norm_text(row[c]) for c in 'ABCDE')),
-        norm_text(row[row['answer']])
+        data_utils.norm_text(row['question']),
+        tuple(sorted(data_utils.norm_text(row[c]) for c in 'ABCDE')),
+        data_utils.norm_text(row[row['answer']])
     ) # q text, choices text, answer text
 
-def source_dedupe(df:pd.DataFrame, seen:set):
+def dedupe(df:pd.DataFrame, seen:set):
     idxs = []
     for i, row in df.iterrows():
         norm_row = mcq_row(row)
@@ -27,35 +25,33 @@ def source_dedupe(df:pd.DataFrame, seen:set):
 def data_dedupe(
         sources:list[str], 
         input_dir_path:str='data/raw', 
-        frozen_file_path:str='data/clean/hw5_sample_eval.csv'
+        sample_eval_path:str='data/hw5_sample_eval.csv'
 ):
     seen, seen_q = set(), set()
     deduped = {}
 
-    if os.path.isfile(frozen_file_path):
-        staff_df = pd.read_csv(frozen_file_path, keep_default_na=False)
+    if os.path.isfile(sample_eval_path):
+        staff_df = pd.read_csv(sample_eval_path, keep_default_na=False)
         for _, row in staff_df.iterrows():
             seen.add(mcq_row(row))
-            seen_q.add(norm_text(row['question']))
+            seen_q.add(data_utils.norm_text(row['question']))
 
     for split in ['test', 'validation', 'train']:
         split_q = set() # unique q-stems for a split
 
         for name in sources:
-            file_path = os.path.join(input_dir_path, f'{name}_{split}.csv')
-            if not os.path.isfile(file_path):
+            df = data_utils.open_df(input_dir_path, f'{name}_{split}', False)
+            if df.empty:
                 continue
-
-            df = pd.read_csv(file_path, keep_default_na=False)
             original_len = len(df) # for logging
             # filter out q-stems from prev splits
-            df = df[~df['question'].map(norm_text).isin(seen_q)]
+            df = df[~df['question'].map(data_utils.norm_text).isin(seen_q)]
 
-            deduped_df = source_dedupe(df, seen)
+            deduped_df = dedupe(df, seen)
             deduped[(name, split)] = deduped_df
 
             # add q-stems from source to split set
-            split_q.update(deduped_df['question'].map(norm_text))
+            split_q.update(deduped_df['question'].map(data_utils.norm_text))
 
             print(
                 f'{name.upper()} {split}: retained {len(deduped_df)}/{original_len} '
@@ -73,7 +69,8 @@ def main():
         'arc_challenge',
         'sciq',
         'commonsenseqa',
-        'opentriviaqa'
+        'opentriviaqa',
+        'mmlu'
     ]
     deduped_dfs, _ = data_dedupe(sources)
 

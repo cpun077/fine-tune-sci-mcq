@@ -7,9 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from datasets import load_dataset
 
-load_dotenv()
 rng = random.Random(int(os.getenv('SEED')))
-
 sciq = load_dataset('allenai/sciq')
 
 for split in ['train', 'validation', 'test']:

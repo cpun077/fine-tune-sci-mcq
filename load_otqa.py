@@ -6,12 +6,29 @@ load_dotenv()
 from datasets import load_dataset
 
 otqa = load_dataset('kth8/OpenTriviaQA')
+categories = [
+    'general',
+    'world',
+    'history',
+    'geography',
+    'literature',
+    'humanities',
+    'religion-faith',
+    'people',
+    'for-kids',
+    'animals',
+    'hobbies',
+    'music',
+    'movies',
+    'television',
+    'sports'
+]
 
 for split in ['train']: # only train
     rows = []
     for i, row in enumerate(otqa[split]):
         choices, category = row['choices'], row['category']
-        if data_utils.valid_choices(choices + ['none of the above'], 5) and category != 'science-technology':
+        if category in categories and data_utils.valid_choices(choices + ['none of the above'], 5):
             if row['answer'] not in choices:
                 continue
 
@@ -24,7 +41,7 @@ for split in ['train']: # only train
                 **dict(zip(letters, choices)),
                 'E': 'none of the above',
                 'answer':letters[answer_idx],
-                'concept':category, # might be useful
+                'category':category, # might be useful
                 'source_id':f'otqa_{split}_{i:05d}' # no default id in dataset
             })
 
