@@ -32,7 +32,7 @@ for split in ['validation', 'test']: # eval source for now
     rows = []
     for i, row in enumerate(mmlu[split]):
         choices, subject = row['choices'], row['subject']
-        if subject in subjects and data_utils.valid_choices(choices + ['none of the above'], 5):
+        if subject in subjects and data_utils.valid_choices(choices):
             letters = 'ABCD'
 
             rows.append({
@@ -51,4 +51,4 @@ for split in ['validation', 'test']: # eval source for now
     df.to_csv(f'data/raw/mmlu_{split}.csv', index=False)
 
     print(f'{split}: retained {len(rows)}/{len(mmlu[split])}')
-    print(df['subject'].value_counts().sort_index())
+    # print(df['subject'].value_counts().sort_index())

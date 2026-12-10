@@ -28,7 +28,7 @@ for split in ['train']: # only train
     rows = []
     for i, row in enumerate(otqa[split]):
         choices, category = row['choices'], row['category']
-        if category in categories and data_utils.valid_choices(choices + ['none of the above'], 5):
+        if category in categories and data_utils.valid_choices(choices):
             if row['answer'] not in choices:
                 continue
 

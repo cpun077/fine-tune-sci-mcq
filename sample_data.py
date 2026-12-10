@@ -78,34 +78,45 @@ def build_samples(
     test_df.to_csv(f'{eval_dir_path}/opentriviaqa_test.csv', index=False)
 
 
-    # *** TRAINING SAMPLES ***
+
+    # *** TRAINING MIXTURE (80/20 SPLIT) ***
 
     eval_q = set()
-    # q-stems from all eval samples
     for filename in os.listdir(eval_dir_path):
         if filename.endswith('.csv'):
             df = pd.read_csv(os.path.join(eval_dir_path, filename), keep_default_na=False)
             eval_q.update(df['question'].map(data_utils.norm_text))
 
-    for source in [
-        'openbookqa',
-        'arc_easy',
-        'arc_challenge',
-        'sciq',
-        'commonsenseqa',
-        'opentriviaqa'
-    ]:
+    quotas = {
+        'openbookqa': 400,
+        'arc_easy': 400,
+        'arc_challenge': 400,
+        'sciq': 400,
+        'commonsenseqa': 200,
+        'opentriviaqa': 200
+    }
+    train_dfs = []
+
+    for source, n in quotas.items():
         df = data_utils.open_df(input_dir_path, f'{source}_train')
-        train_df = df.loc[
+        df = df.loc[
             ~df['question'].map(data_utils.norm_text).isin(eval_q)
         ]
-        train_df.to_csv(f'{train_dir_path}/{source}_train.csv', index=False)
 
-        print(
-            f'{source.upper()} train: '
-            f'retained {len(train_df)}/{len(df)} '
-            f'({len(df)-len(train_df)} removed)'
-        )
+        sampled_df = df.sample(n=n, random_state=SEED)
+        train_dfs.append(sampled_df)
+
+        print(f'{source.upper()} train: sampled {n}/{len(df)}')
+
+    train_df = pd.concat(train_dfs, ignore_index=True)
+    train_df = train_df.sample(frac=1, random_state=SEED).reset_index(drop=True)
+
+    train_df.to_csv(
+        f'{train_dir_path}/train_2000_80_20.csv', # train_TOTAL_SCIENCE_GENERAL.csv
+        index=False
+    )
+
+    print(f'Total training samples: {len(train_df)}')
 
 def main():
     build_samples()

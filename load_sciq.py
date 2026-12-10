@@ -19,7 +19,7 @@ for split in ['train', 'validation', 'test']:
             row['distractor2'],
             row['distractor3'],
         ]
-        if data_utils.valid_choices(choices + ['none of the above'], 5):
+        if data_utils.valid_choices(choices):
             rng.shuffle(choices)
             answer_idx = choices.index(row['correct_answer'])
             letters = 'ABCD'
