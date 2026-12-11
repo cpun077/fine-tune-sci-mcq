@@ -128,10 +128,10 @@ def assign_aug(df: pd.DataFrame):
         return df
 
     n, col = len(df), df.columns.get_loc('augmentation')
-    # 40%: replace imputed option E with distractor; shuffle order
-    df.iloc[n//2:n//2 + 2*n//5, col] = 'impute'
-    # 10%: replace correct answer with distractor; shuffle order
-    df.iloc[n//2 + 2*n//5:, col] = 'replace'
+    # 47%: replace imputed option E with distractor; shuffle order
+    df.iloc[n//2:(50+47)*n//100, col] = 'impute'
+    # 3%: replace correct answer with distractor; shuffle order
+    df.iloc[(50+47)*n//100:, col] = 'replace'
 
     return df
 
@@ -162,7 +162,8 @@ def main():
     assigned_dfs = []
 
     # assign augmentations
-    for dir_path in ['data/eval', 'data/train']:
+    # for dir_path in ['data/eval', 'data/train']:
+    for dir_path in ['data/train']:
         output_dir_path = os.path.join(dir_path, 'aug')
         os.makedirs(output_dir_path, exist_ok=True)
 

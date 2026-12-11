@@ -1,0 +1,9 @@
+{
+    "model_path": "Qwen/Qwen2.5-0.5B-Instruct",
+    "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "split": "validation",
+    "batch_size": 32,
+    "dtype": "float32",
+    "max_new_tokens": 128,
+    "decoding": "greedy"
+}

@@ -1,0 +1,10 @@
+{
+    "experiment": "sft_2000_80_20",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "train_path": "data/train/aug/train_2000_80_20.csv",
+    "num_train_questions": 2000,
+    "num_val_questions": 800,
+    "completion_type": "boxed_letter_only",
+    "precision": "float16 mixed precision on Tesla T4"
+}
