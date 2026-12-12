@@ -1,0 +1,39 @@
+{
+    "num_questions": 800,
+    "num_correct": 390,
+    "acc": 0.4875,
+    "subset_acc": {
+        "general": 0.4425,
+        "science": 0.5325
+    },
+    "source_acc": {
+        "arc_challenge": 0.44,
+        "arc_easy": 0.61,
+        "commonsenseqa": 0.62,
+        "mmlu": 0.4666666666666667,
+        "openbookqa": 0.44,
+        "opentriviaqa": 0.3,
+        "sciq": 0.64
+    },
+    "augmentation_acc": {
+        "impute": 0.4945054945054945,
+        "replace": 0.014492753623188406,
+        "shuffle": 0.5545851528384279
+    },
+    "letter_acc": {
+        "A": 0.48554913294797686,
+        "B": 0.5031446540880503,
+        "C": 0.5636363636363636,
+        "D": 0.4723926380368098,
+        "E": 0.4
+    },
+    "pred_distribution": {
+        "B": 0.23375,
+        "C": 0.23125,
+        "A": 0.1925,
+        "D": 0.1925,
+        "E": 0.15
+    },
+    "invalid_rate": 0.0,
+    "valid_acc": 0.4875
+}

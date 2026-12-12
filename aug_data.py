@@ -162,8 +162,8 @@ def main():
     assigned_dfs = []
 
     # assign augmentations
-    # for dir_path in ['data/eval', 'data/train']:
-    for dir_path in ['data/train']:
+    for dir_path in ['data/eval', 'data/train']:
+    # for dir_path in ['data/train']:
         output_dir_path = os.path.join(dir_path, 'aug')
         os.makedirs(output_dir_path, exist_ok=True)
 
