@@ -12,6 +12,6 @@ __pycache__/
 .DS_Store
 
 # Data files
-data/
+/data/
 *.zip
 checkpoints/*

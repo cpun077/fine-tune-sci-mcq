@@ -35,5 +35,10 @@
         "E": 0.15
     },
     "invalid_rate": 0.0,
-    "valid_acc": 0.4875
+    "valid_acc": 0.4875,
+    "hidden_test" : {
+        "num_questions": 192,
+        "num_correct": 101,
+        "acc": 0.526
+    }
 }

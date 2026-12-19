@@ -3,7 +3,7 @@ import json
 import torch
 import pandas as pd
 from transformers import AutoModelForCausalLM
-import hw5_utils
+from src import hw5_utils
 
 def load_model(model_path=hw5_utils.BASE_MODEL):
     device = hw5_utils.pick_device()

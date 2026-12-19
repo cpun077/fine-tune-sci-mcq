@@ -4,7 +4,7 @@ import pandas as pd
 import random
 from openai import OpenAI
 import json
-import data_utils
+from src.data import utils as data_utils
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from dotenv import load_dotenv

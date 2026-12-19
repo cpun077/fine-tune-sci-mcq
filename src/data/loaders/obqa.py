@@ -1,6 +1,6 @@
 import pandas as pd
-import hw5_utils
-import data_utils
+from src import hw5_utils
+from src.data import utils as data_utils
 
 from dotenv import load_dotenv
 load_dotenv()

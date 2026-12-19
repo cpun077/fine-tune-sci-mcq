@@ -1,6 +1,6 @@
 import pandas as pd
 import os
-import data_utils
+from src.data import utils as data_utils
 
 def mcq_row(row):
     return (

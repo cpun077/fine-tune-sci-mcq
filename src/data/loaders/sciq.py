@@ -1,7 +1,7 @@
 import os
 import random
 import pandas as pd
-import data_utils
+from src.data import utils as data_utils
 
 from dotenv import load_dotenv
 load_dotenv()
