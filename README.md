@@ -15,7 +15,7 @@ This UC Berkeley CS 189 project adapts Qwen2.5-0.5B-Instruct to multiple-choice 
 | General accuracy | 17.75% | 44.25% |
 | Invalid response rate | 40.00% | 0.00% |
 
-See the [baseline](results/baseline/validation/) and [SFT + GRPO](results/30_70_sft_grpo/validation/) artifacts for predictions, detailed metrics, and experiment configuration.
+See the [baseline](results/baseline/validation/) and [SFT + GRPO](results/70_30_sft_grpo/validation/) artifacts for predictions, detailed metrics, and experiment configuration.
 
 ## Methodology
 
